@@ -31,6 +31,9 @@
   $('confirmar').textContent = di('Sí, ahí estaré', 'Sí, ahí estaremos');
   $('direccion').textContent = D.direccion;
   $('mapa').href = D.mapa;
+  $('iglesia').textContent = D.iglesia.nombre;
+  $('iglesiaDir').textContent = D.iglesia.direccion;
+  $('iglesiaMapa').href = D.iglesia.mapa;
 
   const msg = `¡Hola! ${di('Confirmo', 'Confirmamos')} que ${di('voy', 'vamos')} al bautizo de ${D.nombre} el domingo 27 de diciembre.${yo.texto ? '\n' + yo.texto : ''}`;
   $('confirmar').href = 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(msg);
@@ -55,14 +58,14 @@
   if (D.hora) {
     const [hh, mi] = D.hora.split(':').map(Number), z = x => String(x).padStart(2, '0');
     $('hora').hidden = false;
-    $('hora').textContent = `${hh % 12 || 12}:${z(mi)} ${hh < 12 ? 'a.m.' : 'p.m.'}`;
+    $('hora').textContent = D.horaTexto;
     fechas = `${dia}T${z(hh)}${z(mi)}00/${dia}T${z(Math.min(hh + 5, 23))}${z(mi)}00`;
   }
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
-  // El .ics es de día completo; si se define una hora se usa Google Calendar en todos.
-  $('calendario').href = ios && !D.hora ? 'bautizo-miranda.ics' :
+  $('calendario').href = ios ? 'bautizo-miranda.ics' :
     'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Mexico_City&text=' + encodeURIComponent('Bautizo de ' + D.nombre) +
-    '&dates=' + fechas + '&location=' + encodeURIComponent(D.lugar + ', ' + D.direccion);
+    '&dates=' + fechas + '&location=' + encodeURIComponent(D.iglesia.nombre + ', ' + D.iglesia.direccion) +
+    '&details=' + encodeURIComponent(`Después de la misa, la fiesta es en ${D.lugar}: ${D.direccion}`);
 
   /* ---------- Escenas ----------
      pie: altura de la foto (0 a 1) que debe quedar justo sobre la línea de agua. */

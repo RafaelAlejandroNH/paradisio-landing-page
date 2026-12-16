@@ -4,10 +4,11 @@ PRODID:-//Paradisio Terraza//Bautizo de Miranda//ES
 BEGIN:VEVENT
 UID:bautizo-miranda-20261227@paradisioterraza.com
 DTSTAMP:20261216T120000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
+DTSTART:20261227T180000Z
+DTEND:20261227T230000Z
 SUMMARY:Bautizo de Miranda
-LOCATION:Paradisio Terraza\, 5 de Febrero 161\, La Purísima\, Zapotlanejo\, Jalisco
-URL:https://maps.app.goo.gl/7tNafZr7xZ8Zy19T9
+DESCRIPTION:Después de la misa\, la fiesta es en Paradisio Terraza\, 5 de Febrero 161.
+LOCATION:Iglesia de La Purísima\, Sebastián Olivares 10\, La Purísima\, Zapotlanejo\, Jalisco
+URL:https://www.google.com/maps?cid=12974392237089897955
 END:VEVENT
 END:VCALENDAR
