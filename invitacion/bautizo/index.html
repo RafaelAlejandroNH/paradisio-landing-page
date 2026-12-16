@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El bautizo de Miranda</title>
+<meta name="description" content="Domingo 27 de diciembre, Paradisio Terraza. Toca la gota para abrir la invitación.">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#e4f2ee">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="El bautizo de Miranda">
+<meta property="og:description" content="Domingo 27 de diciembre, Paradisio Terraza. Abre tu invitación.">
+<meta property="og:image" content="https://paradisioterraza.com/invitacion/bautizo/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/miranda-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="cerrada">
+
+<canvas id="agua" aria-hidden="true"></canvas>
+<i id="svh" aria-hidden="true"></i>
+
+<button id="abrir" type="button" aria-label="Abrir la invitación">
+  <span class="para" data-invitado></span>
+  <span class="toca">Toca la gota</span>
+</button>
+
+<button id="sonido" type="button">Silenciar</button>
+
+<main>
+  <section data-nivel="0.41" data-foto="0" class="inicio" style="--alto:150">
+    <div class="escena">
+      <div class="agua">
+        <h1 aria-label="Miranda" id="titulo"><span aria-hidden="true">M</span><span aria-hidden="true">i</span><span aria-hidden="true">r</span><span aria-hidden="true">a</span><span aria-hidden="true">n</span><span aria-hidden="true">d</span><span aria-hidden="true">a</span></h1>
+        <p class="bautizo">Mi bautizo</p>
+        <p class="cuando">Domingo 27 de diciembre</p>
+        <p class="desliza">Desliza hacia arriba</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-nivel="1.75" data-foto="0" class="carta" style="--alto:230">
+    <div class="escena">
+      <div class="texto" id="carta"></div>
+    </div>
+  </section>
+
+  <section data-nivel="1.75" data-foto="1" class="fecha" style="--alto:200">
+    <div class="escena">
+      <p class="dia">Domingo</p>
+      <p class="num"><span>27</span><span aria-hidden="true" class="lleno" id="lleno">27</span></p>
+      <p class="mes">de diciembre</p>
+      <p class="hora" id="hora" hidden></p>
+    </div>
+  </section>
+
+  <section data-nivel="0.33" data-foto="1" class="faltan" style="--alto:160">
+    <div class="escena">
+      <div class="agua">
+        <p class="cuenta" id="cuenta"></p>
+        <p class="nota" id="nota"></p>
+      </div>
+    </div>
+  </section>
+
+  <section data-nivel="0.46" data-foto="2" class="lugar" style="--alto:170">
+    <div class="escena">
+      <div class="agua">
+        <h2>Paradisio Terraza</h2>
+        <address id="direccion"></address>
+        <a class="boton" id="mapa" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="https://paradisioterraza.com/" target="_blank" rel="noopener">paradisioterraza.com</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-nivel="0.43" data-foto="3" class="vienes" style="--alto:125">
+    <div class="escena">
+      <div class="agua">
+        <h2 id="pregunta">¿Vienes?</h2>
+        <a class="boton" id="confirmar" target="_blank" rel="noopener">Sí, ahí estaré</a>
+        <a class="enlace" id="calendario" target="_blank" rel="noopener">Guardar la fecha en mi calendario</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="datos.js"></script>
+<script src="invitado.js"></script>
+<script src="agua.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

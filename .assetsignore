@@ -7,3 +7,6 @@ wrangler.jsonc
 node_modules
 .claude
 **/.claude
+
+# Fotos originales de la bebé (la invitación usa las copias de bautizo/img)
+invitacion/kid

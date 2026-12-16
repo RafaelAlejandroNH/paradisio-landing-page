@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear invitaciones · Bautizo de Miranda</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e4f2ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#0a3a3c;--coral:#ad432e;--display:'Rosarivo',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(#e7f4f0,#c5e2dc) fixed;color:var(--tinta);font:400 1.0625rem/1.5 'Albert Sans',system-ui,sans-serif;padding:2rem 1.25rem 3rem}
+main{max-width:30rem;margin:0 auto}
+h1{font:italic 400 clamp(2.4rem,11vw,3.4rem)/1.08 var(--display)}
+fieldset{border:0;padding:0;margin-top:1.75rem;min-width:0}
+legend{font-weight:500;padding:0;margin-bottom:.6rem}
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.modos label{position:relative;cursor:pointer}
+.modos input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.modos span{display:flex;align-items:center;justify-content:center;min-height:50px;padding:.4rem .6rem;border-radius:12px;background:rgb(255 255 255/.6);font-weight:500;text-align:center;transition:background .2s,color .2s}
+.modos input:checked+span{background:var(--tinta);color:#fff}
+.modos input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.campo{margin-top:1rem}
+.campo label{display:block;font-weight:500;margin-bottom:.35rem}
+.campo input{width:100%;min-height:54px;padding:0 1rem;border:1.5px solid #4f8580;border-radius:12px;background:#fff;color:inherit;font:400 1.125rem 'Albert Sans',system-ui,sans-serif}
+.campo input:focus{outline:3px solid var(--tinta);outline-offset:1px}
+.campo small{display:block;margin-top:.35rem;font-size:.9375rem}
+.resultado{margin-top:2rem;padding-top:1.5rem;border-top:1.5px solid rgb(10 58 60/.25)}
+.frase{font:italic 400 1.75rem/1.25 var(--display);overflow-wrap:anywhere}
+.url{display:block;margin-top:.6rem;font-size:.9375rem;overflow-wrap:anywhere;color:inherit;text-underline-offset:.2em}
+.acciones{display:grid;gap:.6rem;margin-top:1.25rem}
+button{min-height:54px;border:0;border-radius:99px;font:500 1.125rem 'Albert Sans',system-ui,sans-serif;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+button:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+#copiar{background:var(--coral);color:#fff}
+#enviar{background:var(--tinta);color:#fff}
+iframe{display:none}
+@media(min-width:900px){
+  body{padding:4rem 2rem}
+  main{max-width:64rem;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:5rem;align-items:center}
+  iframe{display:block;width:340px;height:min(690px,calc(100vh - 8rem));border:0;border-radius:28px;background:#e4f2ee;box-shadow:0 30px 70px -20px rgb(10 58 60/.4)}
+}
+</style>
+</head>
+<body>
+<main>
+  <form id="forma" autocomplete="off">
+    <h1>¿Para quién es la invitación?</h1>
+
+    <fieldset>
+      <legend>La invitación es para</legend>
+      <div class="modos">
+        <label><input type="radio" name="modo" value="una" checked><span>Una persona</span></label>
+        <label><input type="radio" name="modo" value="dos"><span>Dos personas</span></label>
+        <label><input type="radio" name="modo" value="texto"><span>Familia o grupo</span></label>
+        <label><input type="radio" name="modo" value="nadie"><span>Sin nombre</span></label>
+      </div>
+    </fieldset>
+
+    <div class="campo" data-en="una dos">
+      <label for="n1">Nombre</label>
+      <input id="n1" maxlength="40" autocapitalize="words">
+    </div>
+    <div class="campo" data-en="dos">
+      <label for="n2">Segundo nombre</label>
+      <input id="n2" maxlength="40" autocapitalize="words">
+    </div>
+    <div class="campo" data-en="texto">
+      <label for="t">Texto</label>
+      <input id="t" maxlength="70" autocapitalize="words">
+      <small>Por ejemplo: Familia Hernández, Tíos y primos, Vecinos de La Purísima</small>
+    </div>
+
+    <div class="resultado">
+      <p class="frase" id="frase" aria-live="polite"></p>
+      <a class="url" id="url" target="_blank" rel="noopener"></a>
+      <div class="acciones">
+        <button type="button" id="copiar">Copiar enlace</button>
+        <button type="button" id="enviar">Enviar por WhatsApp</button>
+      </div>
+    </div>
+  </form>
+  <iframe id="vista" title="Vista previa de la invitación"></iframe>
+</main>
+
+<script src="../datos.js"></script>
+<script src="../invitado.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id), forma = $('forma');
+  const grande = matchMedia('(min-width:900px)');
+  let quien, enlace, espera, vista = null, aviso;
+
+  function actualiza() {
+    const modo = forma.elements.modo.value;
+    document.querySelectorAll('[data-en]').forEach(c => { c.hidden = !c.dataset.en.split(' ').includes(modo); });
+    document.querySelector('label[for=n1]').textContent = modo === 'dos' ? 'Primer nombre' : 'Nombre';
+    quien = Invitado.crea(
+      modo === 'una' ? [$('n1').value] : modo === 'dos' ? [$('n1').value, $('n2').value] : [],
+      modo === 'texto' ? $('t').value : ''
+    );
+    enlace = BAUTIZO.url + quien.query;
+    $('frase').textContent = quien.texto ? quien.texto + ', mira' : 'Mira';
+    $('url').textContent = enlace;
+    $('url').href = '../' + quien.query;
+    $('copiar').textContent = 'Copiar enlace';
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      if (!grande.matches || vista === quien.query) return;
+      vista = quien.query;
+      $('vista').src = '../' + quien.query;
+    }, 600);
+  }
+
+  async function copia(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; } catch (e) {
+      const a = document.createElement('textarea');
+      a.value = texto; a.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(a); a.select();
+      const ok = document.execCommand('copy'); a.remove();
+      return ok;
+    }
+  }
+
+  $('copiar').addEventListener('click', async () => {
+    const ok = await copia(enlace);
+    $('copiar').textContent = ok ? 'Enlace copiado' : 'Mantén presionado el enlace para copiarlo';
+    clearTimeout(aviso); aviso = setTimeout(() => { $('copiar').textContent = 'Copiar enlace'; }, 2500);
+  });
+  $('enviar').addEventListener('click', () => {
+    const saludo = quien.texto ? quien.texto + ', ' + (quien.plural ? 'los' : 'te') + ' invito' : 'Te invito';
+    window.open('https://wa.me/?text=' + encodeURIComponent(`${saludo} a mi bautizo el domingo 27 de diciembre. Miranda\n\n${enlace}`), '_blank', 'noopener');
+  });
+  forma.addEventListener('submit', e => e.preventDefault());
+  forma.addEventListener('input', actualiza);
+  grande.addEventListener('change', actualiza);
+  actualiza();
+})();
+</script>
+</body>
+</html>
